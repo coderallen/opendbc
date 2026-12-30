@@ -172,7 +172,7 @@ class CarInterface(CarInterfaceBase):
     lka_steering = 0x50 in fingerprint[cam_can] or 0x110 in fingerprint[cam_can]
     CAN = CanBus(None, fingerprint, lka_steering)
 
-    if candidate in ANGLE_STEERING_MODEL_BY_CAR or \
+    if candidate in ANGLE_STEERING_MODEL_BY_CAR or candidate == CAR.KIA_CARNIVAL_4TH_GEN or \
        (stock_cp.flags & HyundaiFlags.CANFD and any(LFA_ALT_MSG in fingerprint[b] for b in (CAN.ECAN, CAN.ACAN, CAN.CAM))):
       ret.flags |= HyundaiFlagsSP.CANFD_ANGLE_STEERING.value
 
@@ -226,6 +226,12 @@ class CarInterface(CarInterfaceBase):
 
     if ret.flags & HyundaiFlagsSP.CCNC and not lka_steering:
       ret.safetyParam |= HyundaiSafetyFlagsSP.CCNC
+
+    if candidate == CAR.KIA_CARNIVAL_4TH_GEN and ret.flags & HyundaiFlagsSP.CCNC and not lka_steering:
+      if stock_cp.flags & HyundaiFlags.CANFD_RADAR_SCC:
+        stock_cp.flags = (stock_cp.flags & ~HyundaiFlags.CANFD_RADAR_SCC.value) | HyundaiFlags.CANFD_CAMERA_SCC.value
+        stock_cp.safetyConfigs[-1].safetyParam |= HyundaiSafetyFlags.CAMERA_SCC.value
+        stock_cp.radarUnavailable = False
 
     if lfa_alt_steering(stock_cp, ret, fingerprint, CAN.CAM):
       ret.flags |= HyundaiFlagsSP.CANFD_LFA_ALT_STEER.value
