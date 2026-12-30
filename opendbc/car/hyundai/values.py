@@ -604,7 +604,7 @@ class CAR(Platforms):
       HyundaiCarDocs("Kia Carnival (with HDA II) 2027", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q])),
       HyundaiCarDocs("Kia Carnival Hybrid (with HDA II) 2025-26", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q])),
     ],
-    CarSpecs(wheelbase=3.09, steerRatio=14.23),
+    CarSpecs(wheelbase=3.09, steerRatio=15.6),
     flags=HyundaiFlags.CANFD_RADAR_SCC,
   )
 
